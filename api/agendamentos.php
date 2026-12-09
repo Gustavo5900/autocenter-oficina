@@ -43,8 +43,4 @@ if ($metodo === 'GET') {
     $input = json_decode(file_get_contents("php://input"), true);
     echo chamarSupabase($endpoint . "?id=eq." . $id, "PATCH", $supabaseKey, $input);
 }
-    } elseif ($metodo === 'DELETE') {
-    $id = $_GET['id'] ?? '';
-    echo chamarSupabase($endpoint . "?id=eq." . $id, "DELETE", $supabaseKey);
-}
 ?>
