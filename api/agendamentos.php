@@ -48,4 +48,3 @@ if ($metodo === 'GET') {
     echo chamarSupabase($endpoint . "?id=eq." . $id, "DELETE", $supabaseKey);
 }
 ?>
-?>
