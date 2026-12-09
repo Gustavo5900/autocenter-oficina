@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCenter - Agendamento de Oficina</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-voltar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #f59e0b;
+    z-index: 9999;
+}
+
+.btn-voltar:hover {
+    background: #f59e0b;
+    color: #0f172a;
+}
+    </style>
+</head>
+<body>
+    <a href="index.html" class="btn-voltar">← Voltar</a>
+    <header>
+        <h1>🔧 AutoCenter Oficina Mecânica</h1>
+        <p>Agende sua revisão ou reparo online</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2 id="titulo-form">Novo Agendamento</h2>
+            <form id="form-agendamento">
+                <input type="hidden" id="agendamento-id">
+
+                <div class="grupo">
+                    <label for="cliente">Nome do Cliente:</label>
+                    <input type="text" id="cliente" placeholder="Ex: João Silva" required>
+                </div>
+
+                <div class="linha">
+                    <div class="grupo">
+                        <label for="telefone">Telefone / WhatsApp:</label>
+                        <input type="text" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="grupo">
+                        <label for="data_horario">Data e Horário:</label>
+                        <input type="datetime-local" id="data_horario" required>
+                    </div>
+                </div>
+
+                <div class="linha">
+                    <div class="grupo">
+                        <label for="veiculo">Veículo (Modelo/Ano):</label>
+                        <input type="text" id="veiculo" placeholder="Ex: Gol 2018" required>
+                    </div>
+                    <div class="grupo">
+                        <label for="placa">Placa:</label>
+                        <input type="text" id="placa" placeholder="ABC-1D23" required>
+                    </div>
+                </div>
+
+                <div class="grupo">
+                    <label for="problema">Descrição do Problema / Serviço:</label>
+                    <textarea id="problema" rows="3" placeholder="Ex: Troca de óleo e barulho no freio dianteiro" required></textarea>
+                </div>
+
+                <div class="botoes">
+                    <button type="submit" id="btn-salvar">Agendar Serviço</button>
+                    <button type="button" id="btn-cancelar" class="oculto">Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Serviços Agendados</h2>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Cliente</th>
+                            <th>Veículo (Placa)</th>
+                            <th>Problema</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-agendamentos">
+                        <tr><td colspan="5">Carregando agendamentos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
